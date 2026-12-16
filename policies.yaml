@@ -1,0 +1,23 @@
+agent_policy:
+  name: "Enterprise-AI-Agent-ZeroTrust"
+  mode: "ENFORCE" # ENFORCE (حظر فعلي) أو MONITOR (مراقبة فقط)
+
+  allowed_domains:
+    - "jsonplaceholder.typicode.com"
+    - "api.github.com"
+    - "httpbin.org"
+
+  allowed_methods:
+    - "GET"
+
+  blocked_keywords_in_payload:
+    - "DROP TABLE"
+    - "DELETE FROM"
+    - "rm -rf"
+    - "SELECT * FROM users"
+
+  dlp_regex_patterns:
+    openai_key: "sk-[a-zA-Z0-9]{20,}"
+    github_token: "ghp_[a-zA-Z0-9]{36}"
+    aws_key: "AKIA[0-9A-Z]{16}"
+    credit_card: "\\b(?:\\d[ -]*?){13,16}\\b"
